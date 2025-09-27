@@ -1,0 +1,3 @@
+# Logs directory
+# Server logs and debug information will be stored here
+*.log

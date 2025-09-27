@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollegeBuddy - Your College Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎓 CollegeBuddy</h1>
+            <p>Your intelligent college assistant powered by AI</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Chat Container -->
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <div class="message-content">
+                            <strong>CollegeBuddy:</strong> Hello! I'm here to help you with college-related questions. 
+                            Ask me anything about admissions, facilities, policies, examinations, or campus life!
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <input type="text" id="chatInput" placeholder="Ask me anything about your college..." autofocus>
+                    <button id="sendButton">Send</button>
+                </div>
+            </div>
+
+            <!-- Help Sidebar -->
+            <div class="help-sidebar">
+                <div class="help-section">
+                    <h3>� Example Questions</h3>
+                    <div class="help-content">
+                        <div class="example-questions">
+                            <button class="example-question" data-question="What is the attendance policy?">
+                                � What is the attendance policy?
+                            </button>
+                            <button class="example-question" data-question="How do I apply for admission?">
+                                📝 How do I apply for admission?
+                            </button>
+                            <button class="example-question" data-question="What are the library hours?">
+                                📚 What are the library hours?
+                            </button>
+                            <button class="example-question" data-question="Tell me about the grading system">
+                                🎯 Tell me about the grading system
+                            </button>
+                            <button class="example-question" data-question="What scholarships are available?">
+                                💰 What scholarships are available?
+                            </button>
+                            <button class="example-question" data-question="What are the hostel facilities?">
+                                🏠 What are the hostel facilities?
+                            </button>
+                            <button class="example-question" data-question="How do examinations work?">
+                                📊 How do examinations work?
+                            </button>
+                            <button class="example-question" data-question="What sports facilities are available?">
+                                🏃 What sports facilities are available?
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="clear-section">
+                    <button id="clearChatButton">🗑️ Clear Chat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p id="loadingText">Thinking...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

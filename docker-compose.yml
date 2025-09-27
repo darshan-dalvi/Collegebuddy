@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  collegebuddy:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    image: collegebuddy:latest
+    container_name: collegebuddy-app
+    ports:
+      - "8000:8000"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - GROQ_MODEL=${GROQ_MODEL:-llama-3.1-8b-instant}
+    volumes:
+      # Mount data directory for persistent storage
+      - ./data:/app/data
+      # Mount logs directory for log persistence
+      - ./logs:/app/logs
+      # Mount cache directory for model cache persistence
+      - ./cache:/app/cache
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    # Resource limits (optional, uncomment for production)
+    # deploy:
+    #   resources:
+    #     limits:
+    #       memory: 2G
+    #       cpus: '1.0'
+    #     reservations:
+    #       memory: 1G
+    #       cpus: '0.5'
+
+  # Optional: Add a reverse proxy (uncomment if needed)
+  # nginx:
+  #   image: nginx:alpine
+  #   container_name: collegebuddy-nginx
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+  #     - ./nginx/ssl:/etc/nginx/ssl:ro
+  #   depends_on:
+  #     - collegebuddy
+  #   restart: unless-stopped
+
+# Optional: Create named volumes for better performance
+# volumes:
+#   collegebuddy_data:
+#     driver: local
+#   collegebuddy_logs:
+#     driver: local
+#   collegebuddy_cache:
+#     driver: local
+
+# Optional: Create a custom network
+# networks:
+#   collegebuddy_network:
+#     driver: bridge
